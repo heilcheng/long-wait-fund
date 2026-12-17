@@ -1,4 +1,4 @@
-**Live demo:** [DEMO LINK TO ADD] | **Notebook:** https://www.kaggle.com/code/haileycheng/long-wait-fund-model-and-validation | **Code (MIT):** [REPO LINK TO ADD] | **Video:** in the media gallery
+**Live demo:** https://heilcheng.github.io/long-wait-fund/ | **Notebook:** https://www.kaggle.com/code/haileycheng/long-wait-fund-model-and-validation | **Code (MIT):** https://github.com/heilcheng/long-wait-fund | **Video:** in the media gallery
 
 ## The problem
 
@@ -6,7 +6,7 @@ In the 14,993 PetFinder.my listings from the 2019 Kaggle data, 28% of pets were 
 
 Long Wait Fund is an add-on for the listing site. It sizes each pet's care budget to how long it will probably wait, and uses a sponsor's money to double gifts for the pets most likely to wait longest. The model decides who gets the match and how big each goal is.
 
-**[Insert image: figures/fig1_who_waits.png]**
+![fig1_who_waits](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/fig1_who_waits.png)
 
 *Figure 1. Share still unadopted after 100 days by species and age, 95% Wilson intervals. Pets six months and older wait 100+ days about twice as often as young ones.*
 
@@ -16,7 +16,9 @@ Long Wait Fund is an add-on for the listing site. It sizes each pet's care budge
 2. **Sponsor a pet.** Donors see named pets sorted by expected wait, each with a progress bar. Pets in the model's top fifth carry a "Gifts doubled" badge. Default asks are one week and one month of that pet's care.
 3. **Sponsor dashboard.** The matching sponsor (invented for the demo) sees its pool, what it unlocked, a log of blocked abuse, and a CSV impact report.
 
-**[Insert image: figures/screenshot_list.png, figures/screenshot_board.png]**
+![screenshot_list](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/screenshot_list.png)
+
+![screenshot_board](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/screenshot_board.png)
 
 ## Who pays, and how money reaches rescuers
 
@@ -46,13 +48,13 @@ The rules were to ship LightGBM only if it beat logistic regression by 0.01 AUC 
 
 The pre-registered test passed. In the model's top fifth, 61% of held-out pets waited 100+ days, against 31% overall: a lift of 1.94 times (95% interval 1.76 to 2.11). A simple rule on age and species alone reaches 1.44 times, so the other fields add real targeting, not just "older pets wait longer".
 
-**[Insert image: figures/fig2_targeting.png]**
+![fig2_targeting](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/fig2_targeting.png)
 
 *Figure 2. Left: ranking on held-out rescuers. Right: long-stay share among matched listings as the matched share grows, 95% rescuer-bootstrap band.*
 
 The probabilities are usable as shown: the Brier score is 17% better than forecasting the base rate, and the reliability plot sits near the diagonal (Figure 3). The days estimate is rougher: mean absolute error 32 days against 37 for a constant guess, and quadratic weighted kappa 0.38 on the five bands. The budget covers 100 days and renews if the pet is still waiting.
 
-**[Insert image: figures/fig3_calibration.png]**
+![fig3_calibration](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/fig3_calibration.png)
 
 *Figure 3. Predicted against observed long-stay rate by decile, held-out rescuers, 95% Wilson intervals.*
 
@@ -60,7 +62,7 @@ The probabilities are usable as shown: the Brier score is 17% better than foreca
 
 Ranking holds across species, ages, coat colours and photo counts, with AUC between about 0.70 and 0.80 in every group (Figure 4). The clearest miss is geography: outside Selangor and Kuala Lumpur, 41% of pets waited 100+ days but the model predicted 34%, so rescuers in smaller states would get fewer matches than they should. A per-state correction would fix that.
 
-**[Insert image: figures/fig4_error_analysis.png]**
+![fig4_error_analysis](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/fig4_error_analysis.png)
 
 *Figure 4. AUC by group with rescuer-bootstrap intervals (left); observed against predicted long-stay rate (right).*
 
@@ -74,7 +76,7 @@ Ranking holds across species, ages, coat colours and photo counts, with AUC betw
 
 ## Cost against money raised, per 1,000 active users a month
 
-The app is static files plus a 9 KB model, and inference runs on the visitor's phone. Cloudflare Pages serves static files free, and a gift ledger on Workers and D1 fits its free tier at this scale; I add RM 25 a month for the paid Workers plan in the high case.
+The app is static files plus a 9 KB model, and inference runs on the visitor's phone. The demo is hosted free on GitHub Pages; in production Cloudflare Pages is also free, and a gift ledger on Workers and D1 fits its free tier at this scale; I add RM 25 a month for the paid Workers plan in the high case.
 
 | Case | Donors | Card fees | Sponsor matches | Net raised | Hosting and inference |
 |---|---|---|---|---|---|
@@ -84,7 +86,7 @@ The app is static files plus a 9 KB model, and inference runs on the visitor's p
 
 Assumptions, sourced in the notebook: 0.5%, 1.0% or 1.6% of active users give in a month; gifts of RM 20, 30 or 50; 10 to 30% give monthly, with 71% retained after a year; a 0, 10 or 20% uplift on matched pets; 20, 30 or 40% of gift money landing on matched pets. Counting card fees as cost, every case raises at least 14 ringgit per ringgit spent. Fees are 5 to 8% of gifts, which is why the minimum gift is RM 10.
 
-**[Insert image: figures/fig5_economics.png]**
+![fig5_economics](https://raw.githubusercontent.com/heilcheng/long-wait-fund/main/figures/fig5_economics.png)
 
 *Figure 5. Raised against running cost per 1,000 active users a month.*
 
