@@ -1,0 +1,13 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+nb_out/
+nb_out/
+video/out/*.aiff
+video/out/*.webm
+video/out/*.wav
+.claude/
+video/out/
+research/review_*.md

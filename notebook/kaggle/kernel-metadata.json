@@ -1,0 +1,13 @@
+{
+  "id": "haileycheng/long-wait-fund-model-and-validation",
+  "title": "Long Wait Fund: model and validation",
+  "code_file": "long-wait-fund.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": [],
+  "competition_sources": ["petfinder-ai-fur-good"],
+  "kernel_sources": []
+}

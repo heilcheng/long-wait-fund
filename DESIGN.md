@@ -41,4 +41,4 @@ There is no donation data. The fundraising numbers (conversion, gift size, reten
 
 ## Amendments
 
-(none yet)
+- 2026-12-17, after the one look at the held-out rescuers and after an internal review: the baseline for the days error is now the median of the training days rather than the mean (the best constant for absolute error). The economics section now counts sponsor money only as matches on gifts to matched pets, instead of a flat sponsor fee, and lists its sources in the notebook. Both are reporting changes: neither touches P1 to P3, the model, or any choice made with the test set.
