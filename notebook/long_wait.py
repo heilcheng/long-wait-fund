@@ -102,7 +102,7 @@ for i, (tn, col) in enumerate([("Dog", OI["blue"]), ("Cat", OI["orange"])]):
     ax.errorbar(x + (i - 0.5) * w, s.rate * 100, yerr=[(s.rate - s.lo) * 100, (s.hi - s.rate) * 100],
                 fmt="none", ecolor="black", capsize=2.5, lw=0.9)
 ax.axhline(R["base_rate_long"] * 100, color=OI["grey"], ls="--", lw=1)
-ax.text(4.55, R["base_rate_long"] * 100 + 1, "all listings", color="#555", ha="right", fontsize=8)
+ax.text(-0.45, R["base_rate_long"] * 100 + 1, "all listings", color="#555", ha="left", fontsize=8)
 ax.set_xticks(x); ax.set_xticklabels(who.band.unique())
 ax.set_xlabel("Age at listing"); ax.set_ylabel("Still unadopted after 100 days (%)")
 ax.set_ylim(0, 70); ax.legend(loc="upper left")
