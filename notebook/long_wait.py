@@ -253,7 +253,7 @@ for k in show:
     f, t, _ = roc_curve(yte, preds[k])
     ax.plot(f, t, color=cols[k], lw=1.8, label=f"{names[k]}  AUC {res[k]['auc']:.2f} ({res[k]['auc_lo']:.2f} to {res[k]['auc_hi']:.2f})")
 ax.plot([0, 1], [0, 1], color="#bbb", lw=0.8, ls=":")
-ax.set_xlabel("False positive rate (pets adopted within 100 days, flagged)"); ax.set_ylabel("True positive rate (long stays flagged)")
+ax.set_xlabel("False positive rate (adopted within 100 days)"); ax.set_ylabel("True positive rate (long stays flagged)")
 ax.set_title("A. Ranking long stays"); ax.legend(loc="lower right", fontsize=7.5)
 ax = axs[1]
 fr = np.linspace(0.05, 1.0, 20)
@@ -268,7 +268,7 @@ for f_ in fr:
 ax.fill_between(fr * 100, lo, hi, color=cols[SHIP], alpha=0.18, lw=0, label="95% interval (rescuer bootstrap)")
 ax.axhline(yte.mean() * 100, color="black", ls="--", lw=1); ax.text(99, yte.mean() * 100 - 3.5, "equal split", ha="right", fontsize=8)
 ax.axvline(20, color="#bbb", lw=0.8, ls=":")
-ax.set_xlabel("Share of listings that get the match, ranked by model (%)"); ax.set_ylabel("Matched listings that wait 100+ days (%)")
+ax.set_xlabel("Share of listings matched, ranked by model (%)"); ax.set_ylabel("Matched listings that wait 100+ days (%)")
 ax.set_title("B. Where the matching pool lands"); ax.set_ylim(0, 90); ax.legend(loc="upper right", fontsize=7.5)
 save(fig, "fig2_targeting")
 

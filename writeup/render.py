@@ -10,7 +10,7 @@ other = [e for e in R["error_analysis"] if e["group"] == "Other states"][0]
 V = {
  "long_pct": f"{R['base_rate_long']*100:.0f}", "single_pct": f"{R['single_listing_rescuers']*100:.0f}", "top10_pct": f"{R['top10_rescuer_share']*100:.0f}",
  "n_test_rescuers": f"{R['n_test_rescuers']:,}", "n_test": f"{R['n_test']:,}", "n_features": str(R["n_features"]),
- "cv_gain_lgb": f"{R['cv_auc']['lgb']-R['cv_auc']['logit']:.3f}", "cv_gain_text": f"{R['cv_auc']['logit_text']-R['cv_auc']['logit']:.3f}",
+ "cv_gain_lgb": f"{R['cv_auc']['lgb']-R['cv_auc']['logit']:+.3f}", "cv_gain_text": f"{R['cv_auc']['logit_text']-R['cv_auc']['logit']:+.3f}",
  "model_kb": f"{R['model_json_bytes']/1000:.0f}", "top20_pct": f"{R['test_top20_long_share']*100:.0f}", "base_pct": f"{R['test_base_rate']*100:.0f}",
  "lift_logit_plain": f"{T['logit']['lift20']:.2f} times (95% interval {T['logit']['lift_lo']:.2f} to {T['logit']['lift_hi']:.2f})",
  "pool_equal": f"{R['pool_equal_to_long']:,.0f}", "pool_model": f"{R['pool_model_to_long']:,.0f}",

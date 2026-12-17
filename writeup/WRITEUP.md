@@ -39,14 +39,14 @@ Rescuers reuse wording and photo habits, and the ten biggest posted 13% of all l
 
 | Model, held-out rescuers | AUC (95% interval) | Long-stay rate in top fifth vs average |
 |---|---|---|
-| Age and species only | 0.64 (0.60 to 0.68) | 1.44x (1.24 to 1.61) |
+| Age and species only | 0.64 (0.60 to 0.68) | 1.43x (1.25 to 1.60) |
 | **Logistic regression, all fields (shipped)** | **0.74 (0.71 to 0.77)** | **1.94x (1.76 to 2.11)** |
 | LightGBM, all fields | 0.75 (0.72 to 0.77) | 2.05x (1.86 to 2.19) |
-| LightGBM plus description text | 0.75 (0.72 to 0.78) | 1.96x (1.82 to 2.16) |
+| LightGBM plus description text | 0.75 (0.72 to 0.78) | 1.97x (1.82 to 2.13) |
 
-The rules were to ship LightGBM only if it beat logistic regression by 0.01 AUC in cross-validation, and to add description text only if it added 0.01. Neither did (+0.003 and +0.008), so I shipped a logistic regression that gives identical numbers in JavaScript and Python.
+The rules were to ship LightGBM only if it beat logistic regression by 0.01 AUC in cross-validation, and to add description text only if it added 0.01. Neither did (-0.002 and +0.009), so I shipped a logistic regression that gives identical numbers in JavaScript and Python.
 
-The pre-registered test passed. In the model's top fifth, 61% of held-out pets waited 100+ days, against 31% overall: a lift of 1.94 times (95% interval 1.76 to 2.11). A simple rule on age and species alone reaches 1.44 times, so the other fields add real targeting, not just "older pets wait longer".
+The pre-registered test passed. In the model's top fifth, 61% of held-out pets waited 100+ days, against 31% overall: a lift of 1.94 times (95% interval 1.76 to 2.11). A simple rule on age and species alone reaches 1.43 times, so the other fields add real targeting, not just "older pets wait longer".
 
 [IMAGE: fig2_targeting.png] *Figure 2. Left: ranking on held-out rescuers. Right: long-stay share among matched listings as the matched share grows, 95% rescuer-bootstrap band.*
 

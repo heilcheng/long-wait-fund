@@ -44,7 +44,7 @@ Rescuers reuse wording and photo habits, and the ten biggest posted {{top10_pct}
 | LightGBM, all fields | {{auc_lgb}} | {{lift_lgb}} |
 | LightGBM plus description text | {{auc_lgb_text}} | {{lift_lgb_text}} |
 
-The rules were to ship LightGBM only if it beat logistic regression by 0.01 AUC in cross-validation, and to add description text only if it added 0.01. Neither did (+{{cv_gain_lgb}} and +{{cv_gain_text}}), so I shipped a logistic regression that gives identical numbers in JavaScript and Python.
+The rules were to ship LightGBM only if it beat logistic regression by 0.01 AUC in cross-validation, and to add description text only if it added 0.01. Neither did ({{cv_gain_lgb}} and {{cv_gain_text}}), so I shipped a logistic regression that gives identical numbers in JavaScript and Python.
 
 The pre-registered test passed. In the model's top fifth, {{top20_pct}}% of held-out pets waited 100+ days, against {{base_pct}}% overall: a lift of {{lift_logit_plain}}. A simple rule on age and species alone reaches {{lift_age_type_plain}}, so the other fields add real targeting, not just "older pets wait longer".
 

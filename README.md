@@ -24,7 +24,7 @@ I fixed the question, the split and the decision rules in [DESIGN.md](DESIGN.md)
 
 | Model, held-out rescuers | AUC (95% interval) | Long-stay rate in top fifth vs average |
 |---|---|---|
-| Age and species only | 0.64 (0.60 to 0.68) | 1.44x |
+| Age and species only | 0.64 (0.60 to 0.68) | 1.43x |
 | **Logistic regression, all fields (shipped)** | **0.74 (0.71 to 0.77)** | **1.94x** |
 | LightGBM, all fields | 0.75 (0.72 to 0.77) | 2.05x |
 
@@ -53,7 +53,7 @@ cp nb_out/model.json app/ && node tests/parity.js nb_out
 python3 -m http.server 8765 --directory app
 ```
 
-The full run takes about ten minutes on a laptop (`N_BOOT=200` for a quick one).
+The full run takes about ten minutes on a laptop (`N_BOOT=200` for a quick one). The numbers in the writeup, `results.json`, `app/model.json` and `figures/` are the output of the public Kaggle notebook run. A local run with other library versions gives the same held-out results for the shipped model and moves the cross-validation figures in the third decimal.
 
 ## Data and what is simulated
 
