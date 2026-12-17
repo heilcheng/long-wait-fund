@@ -6,7 +6,8 @@ My entry for the Kaggle hackathon [PetFinder.my - AI Fur Good](https://www.kaggl
 
 - **Live demo:** https://heilcheng.github.io/long-wait-fund/
 - **Notebook (model and validation):** https://www.kaggle.com/code/haileycheng/long-wait-fund-model-and-validation
-- **Writeup:** [writeup/WRITEUP.md](writeup/WRITEUP.md)
+- **Demo video (2 min):** https://www.youtube.com/watch?v=qDoGGeqDoJs
+- **Writeup:** https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/long-wait-fund-sponsor-matching-for-the-pets-that (source in [writeup/WRITEUP.md](writeup/WRITEUP.md))
 
 ## The idea
 
